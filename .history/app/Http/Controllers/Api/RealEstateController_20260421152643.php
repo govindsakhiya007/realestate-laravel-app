@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+use App\Services\RealEstateService;
+use App\Http\Requests\StoreRealEstateRequest;
+use App\Http\Requests\UpdateRealEstateRequest;
+use App\Http\Resources\RealEstateResource;
+use App\Http\Resources\RealEstateListResource;
+use App\Traits\ApiResponseTrait;
+use Exception;
+
+class RealEstateController extends Controller
+{
+    private $service;
+
+    public function __construct(
+        RealEstateService $service
+    ){
+        $this->service = $service;
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        try {
+            return RealEstateListResource
+                ::collection(
+                    $this->service->list()
+                );
+        } Exception
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreRealEstateRequest $request)
+    {
+        $realEstate =
+            $this->service->store(
+                $request->validated()
+            );
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        return new RealEstateResource(
+            $this->service->show($id)
+        );
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateRealEstateRequest  $request, string $id)
+    {
+        $realEstate =
+            $this->service->update(
+                $id,
+                $request->validated()
+            );
+
+        return new RealEstateResource(
+            $realEstate
+        );
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

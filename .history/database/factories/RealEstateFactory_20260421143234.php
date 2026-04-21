@@ -1,0 +1,43 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+use App\Models\RealEstate;
+
+/**
+ * @extends Factory<RealEstate>
+ */
+class RealEstateFactory extends Factory
+{
+    protected $model = RealEstate::class;
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        $type = fake()->randomElement([
+            'house',
+            'department',
+            'land',
+            'commercial_ground'
+        ]);
+        
+        return [
+            'name' => fake()->company(),
+            'real_state_type' => $type,
+            'street' => fake()->streetName(),
+            'external_number' => fake()->regexify('[A-Za-z0-9-]{1,12}'),
+            'internal_number' =>
+                in_array($type,[
+                    'department',
+                    'commercial_ground'
+                ])
+                ? fake()->bothify('A-##')
+                : null,
+        ];
+    }
+}

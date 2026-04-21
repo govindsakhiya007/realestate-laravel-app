@@ -1,0 +1,26 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\RealEstate;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+use App\Models\RealEstate;
+
+/**
+ * @extends Factory<RealEstate>
+ */
+class RealEstateFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            //
+        ];
+    }
+}

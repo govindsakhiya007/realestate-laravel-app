@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+use App\Enums\RealEstateType;
+
+class UpdateRealEstateRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return false;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'name' => [
+                'sometimes',
+                'string',
+                'min:1',
+                'max:128',
+            ],
+            'real_state_type' => [
+                'sometimes',
+                Rule::in([
+                    'house',
+                    'department',
+                    'land',
+                    'commercial_ground'
+                ]),
+            ],
+            'street' => [
+                'sometimes',
+                'string',
+                'min:1',
+                'max:128',
+            ],
+            'external_number' => [
+                'sometimes',
+                'regex:/^[A-Za-z0-9\-]{1,12}$/'
+            ],
+            'internal_number' => [
+                'nullable',
+                'regex:/^[A-Za-z0-9\-\s]+$/'
+            ],
+            'neighborhood' => [
+                'sometimes',
+                'string',
+                'min:1',
+                'max:128',
+            ],
+
+            'city' => [
+                'sometimes',
+                'string',
+                'min:1',
+                'max:64',
+            ],
+
+            'country' => [
+                'sometimes',
+                'string',
+                'size:2',
+                'regex:/^[A-Z]{2}$/'
+            ],
+
+            'rooms' => [
+                'sometimes',
+                'integer',
+                'min:0'
+            ],
+
+            'bathrooms' => [
+                'sometimes',
+                'numeric',
+                'min:0'
+            ],
+
+            'comments' => [
+                'nullable',
+                'string',
+                'max:128'
+            ],
+        ];
+    }
+}
